@@ -1,0 +1,326 @@
+<!doctype html>
+<html class="landing" lang="en" manifest="cache.manifest">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+<title>AJZA ALHASB 0558028009</title>
+<style>
+/* 1. LOCK VIEWPORT ROOT AND OPTIMIZE BACKGROUND FOR LOW RAM */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #252526 url('image.webp') no-repeat center center;
+    background-size: 100% 100%;
+    overflow: hidden;
+    color: #ffffff;
+    font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+/* 2. EXACT HEADER POSITION MATCHING OLD HOST */
+#brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 15px;
+}
+#brand img {
+    width: 160px;
+    height: 48px;
+    object-fit: contain;
+}
+#brand b {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* 3. FIXED CONTACT BOX WITH ARABIC STORE NAME ABOVE NUMBER */
+.contact-box {
+    position: fixed;
+    bottom: 45px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.store-ar {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+.contact-number {
+    font-size: 20px;
+    font-weight: 800;
+    color: #7fd0a0;
+    letter-spacing: 0.5px;
+    padding: 4px 16px;
+}
+
+/* 4. CENTERED CONTENT AREA */
+.shell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 260px);
+    max-height: calc(100vh - 260px);
+    box-sizing: border-box;
+    padding-bottom: 40px;
+    overflow: hidden;
+}
+.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* EXACT CIRCLE DESIGN FROM OLD HOST */
+.count {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 3px dashed #3bd8ff;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 15px rgba(0, 191, 255, 0.1), 0 0 10px #00bfff;
+    z-index: 2;
+    outline: none;
+}
+.count:hover, .count:focus-within {
+    box-shadow: inset 0 0 20px rgba(0, 216, 255, 0.2), 0 0 14px #00d8ff;
+    border-color: #00d8ff;
+}
+
+/* STYLING FOR THE BUTTON INSIDE THE CIRCLE */
+.btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 35px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    outline: none;
+}
+.btn:disabled {
+    color: #7c8798;
+    cursor: default;
+}
+
+/* MARGINS FOR THE BELOW ELEMENTS */
+.lede {
+    margin: 15px 0 5px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #f6f6fa;
+    text-align: center;
+}
+.opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fffffd;
+    text-align: center;
+}
+
+/* ================= منطقة الهوست الجديد (تظهر بعد الضغط على START) ================= */
+#main-content {
+    display: none;
+    width: 92%;
+    max-width: 780px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.app-view { display: none; width: 100%; }
+.app-view.selected { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+#console-view > h1 { display: none; }
+
+#msgs {
+    width: 100%;
+    font-size: 24px;
+    font-weight: 700;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: rgba(17, 21, 27, 0.85);
+    border: 1px solid #3bd8ff;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.2);
+}
+#msgs.ok { background: rgba(17, 38, 27, 0.9); border-color: #22c55e; color: #bbf7d0; }
+#msgs.bad { background: rgba(40, 19, 24, 0.9); border-color: #ef4444; color: #fecaca; }
+
+#liveLog {
+    width: 100%;
+    font: 15px/1.4 Consolas, monospace;
+    color: #3bd8ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#reboot:not(:empty), #verdict:not(:empty), #danger:not(:empty), #arm:not(:empty) {
+    width: 100%; padding: 14px 18px; border-radius: 10px; font-size: 18px; font-weight: 600;
+}
+#danger:not(:empty), #reboot:not(:empty) { background: rgba(40, 19, 24, 0.9); border: 1px solid #ef4444; color: #fca5a5; }
+#verdict:not(:empty) { background: rgba(20, 24, 33, 0.85); border: 1px solid #232a38; }
+#arm:not(:empty) { background: rgba(41, 32, 17, 0.9); border: 1px solid #f59e0b; color: #fde68a; }
+
+#nav:not(:empty) { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+#nav a {
+    display: inline-block; padding: 14px 26px; background: rgba(24, 30, 41, 0.9);
+    border: 2px solid #3bd8ff; border-radius: 10px; color: #f8fafc;
+    text-decoration: none; font-size: 20px; font-weight: 600;
+}
+#nav a.primary, #nav a.one { background: #1d4ed8; border-color: #3b82f6; color: #ffffff; }
+#nav a.one { width: 100%; font-size: 24px; padding: 18px 28px; }
+#nav a:hover, #nav a:focus { border-color: #ffffff; background: #2563eb; }
+
+body.quiet #wrap, body.quiet #vitals, body.quiet #cfg, body.quiet #tally, body.quiet #nav a.extra { display: none; }
+</style>
+</head>
+<body class="quiet">
+
+<div id="brand">
+    <img src="logo_raw.png" alt="AJZA ALHASB" width="28" height="28">
+</div>
+<div id="brand">
+    <b> AJZA ALHASB </b>
+</div>
+
+<div class="shell">
+    <!-- واجهة الدائرة الأصلية -->
+    <main class="panel" id="landing-panel">
+        <form class="pick" id="pick" onsubmit="return startNewHost(event)">
+            <div class="count" id="count">
+                <button class="btn" id="start-btn" type="submit">start<br>بدأ</button>
+            </div>
+            <p class="lede" id="status-lede">PS4 kernel exploit &middot; firmware 9.00 - 14.02</p>
+            <label class="opt">
+                <span id="instruction-text"></span>
+            </label>
+        </form>
+    </main>
+
+    <!-- واجهة التفعيل (تظهر عند الضغط على START) -->
+    <div id="main-content">
+        <div id="console-view" class="app-view selected">
+            <h1>Wobkot</h1>
+            <div id="reboot"></div>
+            <div id="verdict"></div>
+            <div id="danger"></div>
+            <div id="msgs">Starting WebKit...</div>
+            <div id="liveLog" role="status" aria-live="polite">Starting WebKit...</div>
+            <div id="vitals"></div>
+            <div id="cfg"></div>
+            <pre id="early"></pre>
+            <div id="nav"></div>
+            <div hidden id="arm"></div>
+            <div id="wrap"><table><tbody id="rows"></tbody></table></div>
+            <div id="tally"></div>
+            <div id="summary"></div>
+        </div>
+    </div>
+</div>
+
+<pre id="scr" aria-label="Host log" hidden></pre>
+<div id="console" hidden></div>
+
+<div class="contact-box">
+    <div class="store-ar">أجزاء الحاسب</div>
+    <div class="contact-number">0558028009</div>
+</div>
+
+<script>
+var started = false;
+function startNewHost(e) {
+    if (e) e.preventDefault();
+    if (started) return false;
+    started = true;
+    document.getElementById('landing-panel').style.display = 'none';
+    document.getElementById('main-content').style.display = 'flex';
+    var s = document.createElement('script');
+    s.src = 'src/main.js';
+    document.body.appendChild(s);
+    return false;
+}
+
+if (window.applicationCache) {
+    var appCache = window.applicationCache;
+    var statusLede = document.getElementById('status-lede');
+    var startBtn = document.getElementById('start-btn');
+    var insText = document.getElementById('instruction-text');
+
+    appCache.addEventListener('checking', function() {
+        statusLede.innerHTML = "PS4 kernel exploit &middot; firmware 9.00 - 14.02";
+    }, false);
+
+    appCache.addEventListener('downloading', function() {
+        statusLede.innerHTML = "Downloading offline cache...";
+        startBtn.disabled = true;
+        startBtn.innerHTML = "WAIT";
+        insText.innerHTML = "Caching files, please do not close browser.";
+    }, false);
+
+    appCache.addEventListener('progress', function(e) {
+        if (e.lengthComputable) {
+            var percent = Math.round((e.loaded / e.total) * 100);
+            statusLede.innerHTML = "Caching files: " + percent + "%";
+        }
+    }, false);
+
+    appCache.addEventListener('cached', function() {
+        statusLede.innerHTML = "Cache Installed successfully!";
+        startBtn.disabled = false;
+        startBtn.innerHTML = "START";
+        insText.innerHTML = "Turn off internet and restart browser to test.";
+    }, false);
+
+    appCache.addEventListener('updateready', function() {
+        if (appCache.status == appCache.UPDATEREADY) {
+            appCache.swapCache();
+            statusLede.innerHTML = "Cache updated! Reloading...";
+            setTimeout(function() { window.location.reload(); }, 2000);
+        }
+    }, false);
+
+    appCache.addEventListener('noupdate', function() {
+        statusLede.innerHTML = "PS4 kernel exploit &middot; firmware 9.00 - 14.02";
+    }, false);
+
+    appCache.addEventListener('error', function() {
+        if (navigator.onLine) {
+            statusLede.innerHTML = "Error caching files. Retrying...";
+        }
+    }, false);
+}
+</script>
+</body>
+</html>
